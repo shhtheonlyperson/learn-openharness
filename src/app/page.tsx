@@ -1,6 +1,13 @@
-import { headers } from "next/headers";
-import { getPreferredLocale } from "@/lib/locale";
+import { cookies, headers } from "next/headers";
+import { PreferenceControls } from "@/components/preference-controls";
 import { getStudyContent } from "@/lib/study-content";
+import {
+  getLocalePreference,
+  getThemePreference,
+  resolveLocalePreference,
+  LOCALE_COOKIE_NAME,
+  THEME_COOKIE_NAME,
+} from "@/lib/preferences";
 
 function SectionHeader({
   index,
@@ -31,7 +38,17 @@ function SectionHeader({
 
 export default async function Home() {
   const requestHeaders = await headers();
-  const locale = getPreferredLocale(requestHeaders.get("accept-language"));
+  const cookieStore = await cookies();
+  const localePreference = getLocalePreference(
+    cookieStore.get(LOCALE_COOKIE_NAME)?.value,
+  );
+  const themePreference = getThemePreference(
+    cookieStore.get(THEME_COOKIE_NAME)?.value,
+  );
+  const locale = resolveLocalePreference(
+    localePreference,
+    requestHeaders.get("accept-language"),
+  );
   const content = getStudyContent(locale);
 
   return (
@@ -39,6 +56,14 @@ export default async function Home() {
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_290px]">
         <div className="space-y-10">
           <section className="section-shell overflow-hidden px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+            <div className="mb-8 flex justify-end">
+              <PreferenceControls
+                labels={content.preferences}
+                initialThemePreference={themePreference}
+                initialLocalePreference={localePreference}
+              />
+            </div>
+
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(280px,0.82fr)]">
               <div className="space-y-8">
                 <div className="flex flex-wrap items-center gap-3">

@@ -36,6 +36,19 @@ type StudyContent = {
     releaseDate: string;
     releaseBodyAfter: string;
   };
+  preferences: {
+    title: string;
+    themeLabel: string;
+    localeLabel: string;
+    options: {
+      system: string;
+      light: string;
+      dark: string;
+      auto: string;
+      en: string;
+      zh_TW: string;
+    };
+  };
   thesis: {
     index: string;
     title: string;
@@ -236,6 +249,19 @@ const contentByLocale: Record<Locale, StudyContent> = {
       releaseBodyBefore: "README notes the initial open-source release as",
       releaseDate: "2026-04-01 / v0.1.0",
       releaseBodyAfter: ".",
+    },
+    preferences: {
+      title: "View settings",
+      themeLabel: "Theme",
+      localeLabel: "Locale",
+      options: {
+        system: "Auto",
+        light: "Light",
+        dark: "Dark",
+        auto: "Browser",
+        en: "EN",
+        zh_TW: "繁中",
+      },
     },
     thesis: {
       index: "01",
@@ -648,6 +674,19 @@ const contentByLocale: Record<Locale, StudyContent> = {
       releaseBodyBefore: "README 把首次開源版本標成",
       releaseDate: "2026-04-01 / v0.1.0",
       releaseBodyAfter: "。",
+    },
+    preferences: {
+      title: "顯示偏好",
+      themeLabel: "主題",
+      localeLabel: "語言",
+      options: {
+        system: "跟隨系統",
+        light: "淺色",
+        dark: "深色",
+        auto: "跟隨瀏覽器",
+        en: "EN",
+        zh_TW: "繁中",
+      },
     },
     thesis: {
       index: "01",

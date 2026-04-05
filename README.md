@@ -19,6 +19,7 @@ This project turns the OpenHarness README and architecture concepts into a singl
 - Monotone visual system
 - Automatic light/dark theme based on system preference
 - Automatic locale detection for `en` and `zh_TW` based on browser language
+- UI toggles to override theme and locale preferences
 
 ## Stack
 

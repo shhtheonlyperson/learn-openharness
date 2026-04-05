@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { JetBrains_Mono, Newsreader, Syne } from "next/font/google";
 import { getHtmlLang, getPreferredLocale } from "@/lib/locale";
+import {
+  getLocalePreference,
+  getThemeAttribute,
+  getThemePreference,
+  resolveLocalePreference,
+  THEME_COOKIE_NAME,
+  LOCALE_COOKIE_NAME,
+} from "@/lib/preferences";
 import { getStudyContent } from "@/lib/study-content";
 import "./globals.css";
 
@@ -30,7 +38,14 @@ const siteUrl =
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
-  const locale = getPreferredLocale(requestHeaders.get("accept-language"));
+  const cookieStore = await cookies();
+  const localePreference = getLocalePreference(
+    cookieStore.get(LOCALE_COOKIE_NAME)?.value,
+  );
+  const locale =
+    localePreference === "auto"
+      ? getPreferredLocale(requestHeaders.get("accept-language"))
+      : localePreference;
   const content = getStudyContent(locale);
 
   return {
@@ -57,11 +72,24 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const requestHeaders = await headers();
-  const locale = getPreferredLocale(requestHeaders.get("accept-language"));
+  const cookieStore = await cookies();
+  const localePreference = getLocalePreference(
+    cookieStore.get(LOCALE_COOKIE_NAME)?.value,
+  );
+  const themePreference = getThemePreference(
+    cookieStore.get(THEME_COOKIE_NAME)?.value,
+  );
+  const locale = resolveLocalePreference(
+    localePreference,
+    requestHeaders.get("accept-language"),
+  );
+  const themeAttribute = getThemeAttribute(themePreference);
 
   return (
     <html
       lang={getHtmlLang(locale)}
+      data-theme={themeAttribute}
+      suppressHydrationWarning
       className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} min-h-full`}
     >
       <body className="min-h-full">{children}</body>
