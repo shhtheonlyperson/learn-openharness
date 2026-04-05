@@ -56,7 +56,7 @@ export default async function Home() {
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_290px]">
         <div className="space-y-10">
           <section className="section-shell overflow-hidden px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-            <div className="mb-8 flex justify-end">
+            <div className="mb-5 flex justify-end lg:absolute lg:right-10 lg:top-8 lg:z-20 lg:mb-0">
               <PreferenceControls
                 labels={content.preferences}
                 initialThemePreference={themePreference}

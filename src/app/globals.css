@@ -253,37 +253,50 @@ button {
 }
 
 .preference-panel {
-  width: min(100%, 32rem);
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--panel-strong) 88%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  padding: 0.45rem;
 }
 
 .preference-group {
-  display: grid;
-  gap: 0.7rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 .preference-segment {
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.preference-button {
+  gap: 0.22rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.03);
+  padding: 0.2rem;
+}
+
+.preference-button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: var(--text-soft);
   cursor: pointer;
   font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  padding: 0.68rem 0.9rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  min-height: 2rem;
+  padding: 0.42rem 0.72rem;
   text-transform: uppercase;
 }
 
 .preference-button[data-active="true"] {
-  border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .preference-button:disabled {
@@ -408,5 +421,15 @@ button {
 
   .flow-card::after {
     display: none;
+  }
+
+  .preference-panel {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .preference-group {
+    width: 100%;
+    justify-content: flex-end;
   }
 }
