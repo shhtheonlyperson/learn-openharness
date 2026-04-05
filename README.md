@@ -14,6 +14,12 @@ This project turns the OpenHarness README and architecture concepts into a singl
 - `quick start`: install path, provider surface, and setup sequence
 - `evidence`: tests, extension compatibility, and takeaways
 
+## UX Features
+
+- Monotone visual system
+- Automatic light/dark theme based on system preference
+- Automatic locale detection for `en` and `zh_TW` based on browser language
+
 ## Stack
 
 - Next.js 16

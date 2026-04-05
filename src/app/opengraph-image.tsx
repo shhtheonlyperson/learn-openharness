@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
         style={{
           alignItems: "stretch",
           background:
-            "radial-gradient(circle at top left, rgba(141,194,182,0.22), transparent 28%), radial-gradient(circle at top right, rgba(213,150,105,0.22), transparent 26%), linear-gradient(180deg, #080a0f 0%, #06080c 100%)",
-          color: "#f3ebde",
+            "radial-gradient(circle at top left, rgba(255,255,255,0.14), transparent 28%), radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 26%), linear-gradient(180deg, #0a0a0a 0%, #060606 100%)",
+          color: "#f4f1eb",
           display: "flex",
           height: "100%",
           padding: "44px",
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
                 style={{
                   border: "1px solid rgba(255,255,255,0.10)",
                   borderRadius: 999,
-                  color: "#b7af9f",
+                  color: "#b8b2a8",
                   display: "flex",
                   fontSize: 18,
                   letterSpacing: 1.6,
@@ -58,7 +58,7 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 920 }}>
             <div
               style={{
-                color: "#8dc2b6",
+                color: "#f1ede6",
                 display: "flex",
                 fontSize: 22,
                 letterSpacing: 3.2,
@@ -80,7 +80,7 @@ export default function OpenGraphImage() {
             </div>
             <div
               style={{
-                color: "#b7af9f",
+                color: "#b8b2a8",
                 display: "flex",
                 fontSize: 30,
                 lineHeight: 1.45,
